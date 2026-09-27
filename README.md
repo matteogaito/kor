@@ -105,8 +105,6 @@ Only add those directories when the skill actually needs them.
 
 KOR started as a personal engineering rule for coding agents: important behavior should remain discoverable by a human without requiring the agent that wrote it to explain the codebase again.
 
-The name is a small nod to the Kor cartographers and explorers of *Magic: The Gathering*.
-
 ## License
 
-No license has been selected yet.
+MIT License. See [LICENSE](LICENSE).
