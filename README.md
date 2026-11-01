@@ -6,7 +6,7 @@ The core idea is simple:
 
 > A human who knows the behavior they want to inspect should be able to find the real code quickly.
 
-KOR asks coding agents to maintain small semantic `CODE_INDEX.md` files alongside independently understandable parts of a codebase. These indexes map **behavior and responsibility** to the actual files, functions, classes, configuration, and policy that implement them.
+KOR asks coding agents to maintain small semantic `CODE_INDEX.md` files alongside independently understandable parts of a codebase. These indexes map **behavior and responsibility** to the actual files, functions, classes, configuration, and policy that implement them. It also guides agents to maintain a lightweight `wiki/` with two Mermaid architecture views.
 
 ## Why KOR?
 
@@ -47,13 +47,31 @@ KOR indexes **meaning**, not directories.
 - links to real implementation symbols, not just filenames;
 - explicit control points for important behavior;
 - index updates in the same change set as the code;
-- removal of stale entries when behavior moves or disappears.
+- removal of stale entries when behavior moves or disappears;
+- a navigable `wiki/index.md` connecting the local indexes;
+- Mermaid logical and physical architecture diagrams grounded in the current implementation.
 
 Typical things worth indexing include authentication, persistence, retries, scheduling, queues, LLM invocation, external APIs, caching, destructive operations, configuration resolution, feature flags, and business rules.
 
+## Architecture wiki
+
+In the project being analyzed, KOR instructs the agent to maintain:
+
+```text
+wiki/
+├── index.md
+└── architecture/
+    ├── logical.mmd
+    └── physical.mmd
+```
+
+The **logical** view groups code by architectural responsibility; the **physical** view shows verified implementation-level dependencies, including unwanted coupling when present. Both are concise, evidence-based Mermaid diagrams that remain linked to the real code through `CODE_INDEX.md`. The wiki is generated in each target project, not in the KOR skill repository.
+
+KOR is only a skill: no CLI, Mermaid generator, JSON intermediate model, or new runtime dependencies are required. The coding agent uses tools it already has.
+
 ## What it is not
 
-KOR is not an architecture-documentation framework and does not require exhaustive documentation.
+KOR is not an architecture-documentation framework and does not require exhaustive documentation or exhaustive diagrams.
 
 It does **not** ask agents to document every directory, helper, or implementation detail. The index should remain small enough to work as a map.
 
