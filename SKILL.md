@@ -1,6 +1,6 @@
 ---
 name: kor
-description: Keep important software behavior easy for humans to locate, inspect, and debug by maintaining small semantic CODE_INDEX.md files that point to the real implementation and its control points.
+description: Keep important software behavior discoverable through semantic CODE_INDEX.md files and a small wiki with evidence-based logical and physical Mermaid architecture maps.
 ---
 
 # KOR
@@ -11,7 +11,7 @@ This skill defines a personal engineering rule for projects worked on by coding 
 
 > Important software behavior must be easy for a human to locate, inspect, and debug in the real implementation.
 
-The goal is not to generate broad documentation. The goal is **human discoverability of behavior in code**.
+The goal is not to generate broad documentation. The goal is **human discoverability of behavior in code**, supported by small architectural maps.
 
 A developer should be able to answer:
 
@@ -142,6 +142,38 @@ The index is a **map**, not a manual.
 
 ---
 
+## Architecture wiki
+
+Alongside boundary-local `CODE_INDEX.md` files, maintain a lightweight repository-level `wiki/` directory in the **project being analyzed** (not in the KOR skill repository, and never under `.kor/`):
+
+```text
+wiki/
+├── index.md
+└── architecture/
+    ├── logical.mmd
+    └── physical.mmd
+```
+
+- `wiki/index.md`: a concise entry point linking to the meaningful boundary-local `CODE_INDEX.md` files and both Mermaid diagrams. Summarize major responsibilities and where to look; do not duplicate the full indexes.
+- `wiki/architecture/logical.mmd`: a Mermaid `flowchart` of architectural responsibilities and how they interact. Group real modules by responsibility rather than mirroring directories. Each component must be traceable to actual source locations or index entries.
+- `wiki/architecture/physical.mmd`: a Mermaid `flowchart` of actual packages, modules, services and **verified** dependencies. Preserve architectural rough edges instead of idealizing them. Distinguish import dependencies from calls or runtime communication where that difference matters.
+
+The logical and physical diagrams describe the **same codebase at different levels**. Prefer 10–15 top-level nodes or fewer per diagram, using subgraphs and abstraction instead of exhaustive inventories. Add additional diagrams only when they provide clear navigational value. Use stable node identifiers and understandable labels. Ensure the `.mmd` files are valid standalone Mermaid source and readable in plain-text editors.
+
+### Evidence and trust
+
+The agent must inspect real source, imports, call sites, configuration and entry points before drawing connections. Never manufacture components, symbols, edges, or runtime flows. Logical groupings may be inferred from implementation, but if a relationship cannot be established, omit it rather than depicting a guess as fact. Keep names and paths synchronized with the semantic indexes.
+
+These diagrams describe **observed architecture**, not a redesign or a proposed target state. Never change application code solely to make a diagram prettier.
+
+### When to create or update
+
+When first establishing KOR for a project, create the wiki if the repository has enough meaningful structure to map. When changing significant behavior, update only the affected indexes and wiki material: refresh `wiki/index.md` if entry points or boundaries change, and refresh the relevant diagram if components or relationships change. Remove obsolete nodes and links. Do not regenerate unrelated documentation or require a diagram edit for every trivial code change.
+
+KOR is an **agent skill**, not a CLI or generator: the coding agent uses its existing repository-inspection and file-editing tools to create and maintain these files. Do not introduce a standalone program, parser, intermediate JSON model, or build dependency for this feature.
+
+---
+
 ## Single control points
 
 When practical, important behavior should have an explicit, inspectable control point.
@@ -168,8 +200,9 @@ Whenever implementing or changing significant behavior:
 2. Find that boundary's `CODE_INDEX.md`.
 3. Implement the behavior in clear, inspectable code.
 4. Add or update the semantic index entry.
-5. Ensure the entry points to the current real implementation.
-6. Include the index change in the same commit/change set as the code.
+5. Check whether `wiki/index.md` or either architecture diagram needs to change; update only impacted material.
+6. Ensure all index entries, wiki links, nodes, and edges reflect the current real implementation.
+7. Include affected documentation in the same commit/change set as the code.
 
 If a behavior moves, the index must move with it.
 
@@ -206,7 +239,7 @@ KOR does **not** require:
 
 - exhaustive code documentation;
 - one index for every directory;
-- verbose architecture documents;
+- verbose architecture documents or exhaustive diagrams;
 - comments explaining obvious code;
 - duplication of READMEs;
 - generated file inventories;
@@ -226,5 +259,6 @@ A significant behavior change is not complete until:
 - its semantic index entry exists or is updated;
 - the index points to the actual implementation;
 - the index lives at the appropriate software boundary;
-- code and index are changed together.
+- code and index are changed together;
+- the wiki entry point and affected architecture diagrams are updated when responsibilities or verified dependencies change.
 
