@@ -1,6 +1,6 @@
 ---
 name: kor
-description: Keep important software behavior discoverable through semantic CODE_INDEX.md files and a small wiki with evidence-based logical and physical Mermaid architecture maps.
+description: Use when implementing features, fixing bugs, changing behavior, preparing releases or deploying. Automatically maintain the project changelog, semantic CODE_INDEX.md files and architecture wiki with evidence-based Mermaid diagrams.
 ---
 
 # KOR
@@ -192,6 +192,34 @@ This does not mean forcing all logic into one function. It means making the beha
 
 ---
 
+## Automatic changelog updates
+
+Apply this check on every implementation task, including follow-up fixes,
+and before a commit, build for release, or deployment. Update the changelog
+without waiting for a reminder or version bump.
+
+1. Find the changelog or release-note fragments used by the affected product.
+   Follow its language, format and release process. If there is no convention,
+   create a root `CHANGELOG.md` with `# Changelog` and `## Unreleased` when
+   the first entry is needed.
+2. Record features, bug fixes, removals and changes observable by users,
+   developers or operators, including defaults, compatibility, migrations,
+   automation and cleanup policies. Describe the effect and any action needed
+   in a short bullet. Omit secrets and internal logs. Skip formatting, tests,
+   documentation and internal refactors alone when behavior is unchanged.
+3. Add the entry to the pending section or fragment. Merge related edits into
+   the same entry across retries and subtasks. Remove a pending entry if the
+   change is reverted. Preserve unrelated work and published history.
+4. Before finishing, compare the actual change set (including staged and new
+   files) with the pending notes. Fill gaps and check for duplicates. If the
+   UI embeds the changelog, do this before building it. At release, move only
+   the shipped notes to the confirmed version or build using the project's
+   convention. Never guess a build number, date or successful deployment.
+5. If the changelog cannot be updated, report the specific blocker and the
+   missing note. Do not claim it was updated.
+
+---
+
 ## Agent workflow
 
 Whenever implementing or changing significant behavior:
@@ -202,7 +230,8 @@ Whenever implementing or changing significant behavior:
 4. Add or update the semantic index entry.
 5. Check whether `wiki/index.md` or either architecture diagram needs to change; update only impacted material.
 6. Ensure all index entries, wiki links, nodes, and edges reflect the current real implementation.
-7. Include affected documentation in the same commit/change set as the code.
+7. Apply the automatic changelog check and update the applicable notes.
+8. Include the changelog and affected documentation in the same change set as the code.
 
 If a behavior moves, the index must move with it.
 
@@ -259,6 +288,6 @@ A significant behavior change is not complete until:
 - its semantic index entry exists or is updated;
 - the index points to the actual implementation;
 - the index lives at the appropriate software boundary;
-- code and index are changed together;
+- the final diff has been checked against the changelog and each relevant change has one accurate entry,
+- code, index and applicable release notes are changed together,
 - the wiki entry point and affected architecture diagrams are updated when responsibilities or verified dependencies change.
-

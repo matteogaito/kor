@@ -53,6 +53,14 @@ KOR indexes **meaning**, not directories.
 
 Typical things worth indexing include authentication, persistence, retries, scheduling, queues, LLM invocation, external APIs, caching, destructive operations, configuration resolution, feature flags, and business rules.
 
+## Changelog updates
+
+KOR asks the agent to update the project's changelog or release-note fragments
+with each meaningful change, even without a version bump. Before committing,
+building a release or deploying, the agent checks the diff for missing or duplicate
+notes. If the project has no convention, the agent creates `CHANGELOG.md` with
+an Unreleased section when the first entry is needed.
+
 ## Architecture wiki
 
 In the project being analyzed, KOR instructs the agent to maintain:
@@ -100,6 +108,7 @@ Your agent should then discover the frontmatter in `SKILL.md`.
 
 ```text
 kor/
+├── CHANGELOG.md
 ├── README.md
 └── SKILL.md
 ```
